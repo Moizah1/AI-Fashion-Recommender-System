@@ -40,7 +40,7 @@ This project builds a fashion recommendation engine by extracting visual feature
 Install dependencies with:
 
 ```bash
-pip install torch torchvision numpy pandas matplotlib seaborn scikit-learn pillow joblib streamlit gdown
+pip install -r requirements.txt
 ```
 
 ## Configuration
