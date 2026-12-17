@@ -83,45 +83,9 @@ Shows dataset statistics (total items, unique images, feature dimensions) and a 
 ### Running the App
 
 **Step 1 — Train the model** (run the notebook first to generate `models/fashion_recommender.pkl`):
-```bash
-jupyter nbconvert --to notebook --execute fashion-recommendation.ipynb
-```
-
 **Step 2 — Launch the app:**
 ```bash
 streamlit run fashion_app.py
 ```
 
 The app will open at `http://localhost:8501`.
-
-### Dataset Auto-Download (Google Drive)
-
-On first launch, the app automatically downloads the dataset ZIP from Google Drive using `gdown`. To point it at your own hosted dataset, update the file ID in `fashion_app.py`:
-
-```python
-GOOGLE_DRIVE_FILE_ID = "your_file_id_here"
-```
-
-Make sure the Google Drive file is shared publicly ("Anyone with the link can view"). The download is cached — subsequent launches skip it if `myntradataset/images/` already exists.
-
-> **Note:** The dataset ZIP is ~3 GB. First launch may take several minutes depending on your connection.
-
-## Tech Stack
-
-| Library        | Purpose                              |
-|----------------|--------------------------------------|
-| PyTorch        | Feature extraction via ResNet-18     |
-| torchvision    | Pre-trained models & transforms      |
-| scikit-learn   | KNN indexing & cosine similarity     |
-| Pandas / NumPy | Data manipulation                    |
-| Matplotlib / Seaborn | Visualization                 |
-| Pillow         | Image loading                        |
-| joblib         | Model serialization                  |
-| Streamlit      | Interactive web application          |
-| gdown          | Google Drive dataset download        |
-
-## Notes
-
-- The notebook uses `weights=None` for ResNet-18, meaning the model runs with random weights unless you load pre-trained weights manually. For best results, update to `weights=models.ResNet18_Weights.DEFAULT`.
-- Random seeds (`42`) are set for reproducibility across NumPy and PyTorch.
-- Failed image loads are automatically skipped and removed from the DataFrame.
