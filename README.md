@@ -1,10 +1,6 @@
 # Fashion Recommendation System
 
-A content-based image recommendation system that uses deep learning to find visually similar fashion items from the Myntra dataset. Includes both a Jupyter notebook for model training and a Streamlit web app for interactive exploration.
-
-## Overview
-
-This project builds a fashion recommendation engine by extracting visual features from clothing images using a pre-trained ResNet-18 model, then finding similar items using K-Nearest Neighbors (KNN) with cosine similarity.
+This project builds a fashion recommendation engine by extracting visual features from clothing images using a pre-trained ResNet-18 model, then finding similar items using K-Nearest Neighbors (KNN) with cosine similarity. Includes both a Jupyter notebook for model training and a Streamlit web app for interactive exploration.
 
 ## Dataset
 
